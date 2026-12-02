@@ -45,6 +45,15 @@
         "windows-x64": { "how": "mirror", "build": 1 }
       }
     },
+    "caddy": {
+      "lines": ["2"],
+      "platforms": {
+        "macos-arm64": { "how": "mirror", "build": 1 },
+        "linux-x64": { "how": "mirror", "build": 1 },
+        "linux-arm64": { "how": "mirror", "build": 1 },
+        "windows-x64": { "how": "mirror", "build": 1 }
+      }
+    },
     "laradumps": {
       "lines": ["0"],
       "platforms": {
