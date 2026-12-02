@@ -156,3 +156,31 @@ El núcleo Go (planificación, canales, firma, verificación y decisiones) está
 incluyendo roundtrips de firma, reglas de promoción y consultas contra servidores locales. Falta la
 capa de GitHub Actions que construye, prueba y sube los assets (`packages/<tool>/mirror.sh`,
 `build.sh`, `source.sh` y `scripts/smoke-*.sh`).
+
+## Relación con Lair (la interfaz gráfica)
+
+Este proyecto es la **fábrica de binarios**; [Lair](https://github.com/TU-USUARIO/lair) es la
+**interfaz gráfica** (Electron + React) que la administra. El flujo completo:
+
+1. `devenv release check` (programado cada 6 h en CI) detecta versiones nuevas de PHP, Node,
+   Composer, laradumps y el resto de herramientas.
+2. `devenv release plan` dice qué assets faltan (builds vs mirrors) y `packages/<tool>/build.sh`
+   o `mirror.sh` los genera/sube a un release de GitHub.
+3. `devenv release manifest` firma los manifiestos de canales (stable/beta/experimental) que
+   cualquier cliente verifica con Ed25519.
+4. **Lair** se descarga las actualizaciones de sus propios releases de GitHub y, al ejecutar
+   acciones (instalar PHP, activar un servicio, `devenv setup laravel-cli`), invoca el binario
+   `devenv` **empaquetado dentro de la app** (`resources/bin/`) mediante `window.lair.run(...)`
+   (preload + IPC seguro, sin shell).
+
+```
+┌─────────────────────────────┐      releases GitHub       ┌──────────────────────────────┐
+│  devenv (fábrica, CLI Go)   │ ─────────────────────────► │  Lair (interfaz Electron)    │
+│  plan / manifest / decide   │                            │  window.lair.run("devenv")   │
+│  check / verify / setup     │ ◄───────────────────────── │  autoUpdater (electron)      │
+└─────────────────────────────┘    binario empaquetado     └──────────────────────────────┘
+```
+
+Para empaquetar el binario dentro de Lair: `cd ../devenv && ./build.sh` y luego
+`cd ../lair && npm run sync:devenv`. El binario queda en `resources/bin/` (gitignored) y se
+resuelve en tiempo de ejecución con `devenvPath()`.
