@@ -1,0 +1,60 @@
+{
+  "php": {
+    "macos": {
+      "minors": ["8.3", "8.4"],
+      "build": 1,
+      "spc": "2.1.2",
+      "min_os": "13.0",
+      "static_extensions": "bcmath,ctype,curl,dom,fileinfo,gd,intl,mbstring,mysqli,openssl,pcntl,pdo_mysql,pdo_pgsql,pgsql,phar,readline,redis,zip",
+      "shared_extensions": "xdebug,opentelemetry"
+    },
+    "linux": {
+      "minors": ["8.3", "8.4"],
+      "build": 1,
+      "spc": "2.1.2",
+      "min_os": "20.04",
+      "static_extensions": "bcmath,ctype,curl,dom,fileinfo,gd,intl,mbstring,mysqli,openssl,pcntl,pdo_mysql,pdo_pgsql,pgsql,phar,readline,redis,zip",
+      "shared_extensions": "xdebug,opentelemetry"
+    },
+    "windows": {
+      "build": 1,
+      "minors": ["8.3", "8.4"],
+      "extensions": {
+        "build": 1,
+        "from_source": {},
+        "mongodb": "1.19.2"
+      }
+    }
+  },
+  "packages": {
+    "node": {
+      "lines": ["22", "24"],
+      "platforms": {
+        "macos-arm64": { "how": "build", "build": 1 },
+        "linux-x64": { "how": "build", "build": 1 },
+        "linux-arm64": { "how": "build", "build": 1 },
+        "windows-x64": { "how": "build", "build": 1 }
+      }
+    },
+    "composer": {
+      "lines": ["2"],
+      "platforms": {
+        "macos-arm64": { "how": "mirror", "build": 1 },
+        "linux-x64": { "how": "mirror", "build": 1 },
+        "linux-arm64": { "how": "mirror", "build": 1 },
+        "windows-x64": { "how": "mirror", "build": 1 }
+      }
+    },
+    "laradumps": {
+      "lines": ["0"],
+      "platforms": {
+        "macos-arm64": { "how": "build", "build": 1 },
+        "linux-x64": { "how": "build", "build": 1 },
+        "linux-arm64": { "how": "build", "build": 1 },
+        "windows-x64": { "how": "build", "build": 1 }
+      }
+    }
+  },
+  "manifest": { "expires_days": 30 },
+  "channels": { "patch_hours": 48, "beta_after_days": 7 }
+}

@@ -1,0 +1,52 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - run: go vet ./...
+      - run: go test -race ./...
+      - name: Compilar
+        shell: bash
+        run: |
+          ext=""; [ "$RUNNER_OS" = "Windows" ] && ext=".exe"
+          go build -trimpath -o "dist/devenv$ext" ./cmd/devenv
+
+  check-versions:
+    runs-on: ubuntu-latest
+    schedule:
+      - cron: "17 */6 * * *"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - name: Revisar versiones nuevas (PHP, Node, Composer y resto)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p packages
+          touch packages/php/macos/build.sh 2>/dev/null || true
+          go run ./cmd/devenv release check -versions versions.json -php-build packages/php/macos/build.sh -out findings.json
+          if [ -s findings.json ] && grep -q '"kind"' findings.json; then
+            echo "::warning::Hay versiones nuevas o fin de vida pendientes. Revisa findings.json."
+          fi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - name: Compilar para todas las plataformas
+        run: |
+          mkdir -p dist
+          for t in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
+            os=${t%/*}; arch=${t#*/}; ext=""; [ "$os" = windows ] && ext=".exe"
+            CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -o "dist/devenv-$os-$arch$ext" ./cmd/devenv
+          done
