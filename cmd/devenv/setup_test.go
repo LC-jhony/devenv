@@ -63,7 +63,7 @@ func TestSetupMissingTool(t *testing.T) {
 }
 
 // TestSetupFallsBackToInstall verifica que, si el paquete no tiene composer-install.sh,
-// se ejecuta su install.sh (p. ej. laradumps).
+// se ejecuta su install.sh.
 func TestSetupFallsBackToInstall(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "packages", "fake-tool")

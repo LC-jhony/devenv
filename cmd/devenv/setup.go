@@ -32,7 +32,7 @@ func cmdSetup(args []string, out io.Writer) error {
 	info, err := os.Stat(path)
 	if err != nil {
 		// Si no existe el script pedido y no se eligió uno explícito,
-		// prueba con el install.sh del paquete (p. ej. laradumps).
+		// prueba con el install.sh del paquete como alternativa.
 		if len(rest) == 1 || !strings.HasSuffix(rest[1], ".sh") {
 			if alt := filepath.Join(*root, "packages", tool, "install.sh"); alt != path {
 				if altInfo, aerr := os.Stat(alt); aerr == nil && altInfo.Mode()&0o111 != 0 {

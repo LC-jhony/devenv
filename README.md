@@ -139,14 +139,14 @@ internal/publisher/       configuración, fuentes, plan, canales, decisiones, ma
   catalog.go              genérico: comparador de versiones, GitHub releases/tags
   php.go node.go composer.go postgres.go mysql.go mariadb.go mongodb.go redis.go valkey.go
   meilisearch.go typesense.go rustfs.go cloudflared.go rust.go laravelcli.go pgvector.go
-  timescaledb.go postgis.go pgrouting.go laradumps.go
+  timescaledb.go postgis.go pgrouting.go
                          una herramienta por archivo: su fuente de versiones, líneas y nombre
 packages/<tool>/build.sh o mirror.sh
                          script por herramienta: compila el binario (build) o lo copia del
                          upstream (mirror); PHP tiene uno por plataforma (macos/linux/windows)
 packages/<tool>/install.sh o composer-install.sh
                          script de instalación local invocado por `devenv setup <tool>`
-                         (p. ej. laradumps usa install.sh; laravel-cli usa composer-install.sh)
+                         (p. ej. laravel-cli usa composer-install.sh)
 .github/workflows/        CI, chequeo de versiones nuevas y release
 ```
 
@@ -163,7 +163,7 @@ Este proyecto es la **fábrica de binarios**; [Lair](https://github.com/TU-USUAR
 **interfaz gráfica** (Electron + React) que la administra. El flujo completo:
 
 1. `devenv release check` (programado cada 6 h en CI) detecta versiones nuevas de PHP, Node,
-   Composer, laradumps y el resto de herramientas.
+   Composer y el resto de herramientas.
 2. `devenv release plan` dice qué assets faltan (builds vs mirrors) y `packages/<tool>/build.sh`
    o `mirror.sh` los genera/sube a un release de GitHub.
 3. `devenv release manifest` firma los manifiestos de canales (stable/beta/experimental) que
