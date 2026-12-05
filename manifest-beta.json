@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "channel": "beta",
+  "serial": 1796436274,
+  "generated": "2026-12-05T02:04:34Z",
+  "expires": "2027-01-04T02:04:34Z",
+  "packages": {
+    "caddy": {
+      "2.11.9": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/caddy-2.11.9/caddy-2.11.9-build1-linux-arm64.tar.gz",
+          "sha256": "6193c933f3cd5ee5c82b5f6e2be9217d7acc1850912f39ccc7f7847176f343a1",
+          "size": 15926775,
+          "published": "2026-12-05T01:54:27Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/caddy-2.11.9/caddy-2.11.9-build1-linux-x64.tar.gz",
+          "sha256": "e6b2313da3fc2525246dedf54509994723b8f5dabaf4ea74da2e93f406b5f4b9",
+          "size": 17649987,
+          "published": "2026-12-05T01:54:47Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/caddy-2.11.9/caddy-2.11.9-build1-macos-arm64.tar.gz",
+          "sha256": "b18320429bf900902bcea0bbee116f6efbc740beb86184ffa18daea8a022f120",
+          "size": 16733235,
+          "published": "2026-12-05T01:57:15Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/caddy-2.11.9/caddy-2.11.9-build1-windows-x64.zip",
+          "sha256": "3ea52b624afcfaa776b5a76fd79acf84ddf566fc59206472534703ce464575dd",
+          "size": 18074598,
+          "published": "2026-12-05T01:57:25Z"
+        }
+      }
+    },
+    "composer": {
+      "2.11.3": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/composer-2.11.3/composer-2.11.3-build1-linux-arm64.tar.gz",
+          "sha256": "069fe495b1b5adfab61a8d1ed9887932be905a8f2ec3bdb42a7e9ef02d516eb4",
+          "size": 872867,
+          "published": "2026-12-05T01:51:49Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/composer-2.11.3/composer-2.11.3-build1-linux-x64.tar.gz",
+          "sha256": "6803db6168296b7b87efc49bb011fc7af1b590a4518f1179b17116f6279ac38e",
+          "size": 872865,
+          "published": "2026-12-05T01:51:56Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/composer-2.11.3/composer-2.11.3-build1-macos-arm64.tar.gz",
+          "sha256": "46de494de3e84c3c782c9041763ddf2d1918ddac6ebc34c89d9497340c538181",
+          "size": 872867,
+          "published": "2026-12-05T01:52:01Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/composer-2.11.3/composer-2.11.3-build1-windows-x64.zip",
+          "sha256": "6440c6450445412e404dc9b3e00f05ad354c8b18e946aaad0a33e23786d9ff00",
+          "size": 876733,
+          "published": "2026-12-05T01:52:44Z"
+        }
+      }
+    },
+    "node": {
+      "22.23.5": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-22.23.5/node-22.23.5-build1-linux-arm64.tar.gz",
+          "sha256": "4e26cd87b9f52eef21239673b60f1fbae29e706831a687ed65d78df74e5d47d1",
+          "size": 43567957,
+          "published": "2026-12-05T01:57:43Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-22.23.5/node-22.23.5-build1-linux-x64.tar.gz",
+          "sha256": "7112cc16318eadf15a3b7ab7dcedb2dbcd889a02d50ed8207012291413890236",
+          "size": 43685428,
+          "published": "2026-12-05T01:59:52Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-22.23.5/node-22.23.5-build1-macos-arm64.tar.gz",
+          "sha256": "49d20e1484430b8f7917f8aa2eee6356488f133d3094cbadcc8e5bf94923dc25",
+          "size": 36882616,
+          "published": "2026-12-05T02:00:12Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-22.23.5/node-22.23.5-build1-windows-x64.zip",
+          "sha256": "0b4abf461e9967dd1adc7498adcf7ea6d7dbdacef1aa7d18939fc8a218a604f1",
+          "size": 33222825,
+          "published": "2026-12-05T02:00:30Z"
+        }
+      },
+      "24.23.0": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-24.23.0/node-24.23.0-build1-linux-arm64.tar.gz",
+          "sha256": "ba305a64aeb31e08a550ff77786331632fedd2370983b069a26a8e99893da0ce",
+          "size": 44310616,
+          "published": "2026-12-05T02:01:11Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-24.23.0/node-24.23.0-build1-linux-x64.tar.gz",
+          "sha256": "85cd59b172ded59aef3de656223e9454642fa148f97695c4b81cb5a354398f83",
+          "size": 44655012,
+          "published": "2026-12-05T02:01:32Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-24.23.0/node-24.23.0-build1-macos-arm64.tar.gz",
+          "sha256": "901fdd7aeab6b50e51fb7f7c923f642278dafbb806f7cbfb3dcac6c99b76fe26",
+          "size": 39356077,
+          "published": "2026-12-05T02:01:58Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-24.23.0/node-24.23.0-build1-windows-x64.zip",
+          "sha256": "848687960f648932d2734363a75b3ab20620e64f56a0b6931827518159a462d0",
+          "size": 35143931,
+          "published": "2026-12-05T02:02:34Z"
+        }
+      }
+    },
+    "php": {
+      "8.3.37": {
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.3.37/php-8.3.37-build1-windows-x64.zip",
+          "sha256": "38808a798485e1c0938dfcce7e942131415fc6c7834f83a5a85a4c4edb5539d6",
+          "size": 34185054,
+          "published": "2026-12-05T02:03:01Z"
+        }
+      },
+      "8.4.28": {
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.4.28/php-8.4.28-build1-windows-x64.zip",
+          "sha256": "c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed",
+          "size": 35384096,
+          "published": "2026-12-05T02:03:24Z"
+        }
+      }
+    }
+  }
+}
