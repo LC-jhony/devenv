@@ -123,6 +123,14 @@ func publishedBuilds(src *Source, v *Versions, repo string) ([]Published, error)
 			continue
 		}
 		pkg, ver := parts[1], parts[2]
+		// versions.json es la única fuente de qué se publica: ignora releases
+		// de herramientas que ya no están en el catálogo (php y php-exts son
+		// sintéticos y no viven en Packages).
+		if pkg != "php" && pkg != "php-exts" {
+			if _, _, ok := v.configOf(pkg); !ok {
+				continue
+			}
+		}
 		var info releaseInfo
 		for _, a := range r.Assets {
 			if a.Name == r.TagName+".json" {

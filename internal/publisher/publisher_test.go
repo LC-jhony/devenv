@@ -281,3 +281,46 @@ func TestComposerPlan(t *testing.T) {
 		t.Fatalf("plan: %+v", plan.Mirrors)
 	}
 }
+
+func TestPublishedBuildsIgnoresUnknownPackages(t *testing.T) {
+	digest := "sha256:" + strings.Repeat("0", 64)
+	releases := []Release{
+		{TagName: "node-22.1.0", Assets: []Asset{
+			{Name: AssetName("node", "22.1.0", 1, "linux-x64", "tar.gz"), Digest: digest},
+		}},
+		{TagName: "php-exts-8.3", Assets: []Asset{
+			{Name: AssetName("php-exts", "8.3", 1, "windows-x64", "zip"), Digest: digest},
+		}},
+		{TagName: "postgres-pg16-16.2", Assets: []Asset{
+			{Name: AssetName("postgres-pg16", "16.2", 1, "linux-x64", "tar.gz"), Digest: digest},
+		}},
+		{TagName: "laradumps-0.2.0", Assets: []Asset{
+			{Name: AssetName("laradumps", "0.2.0", 1, "linux-x64", "tar.gz"), Digest: digest},
+		}},
+	}
+	s, _ := testSource(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if err := json.NewEncoder(w).Encode(releases); err != nil {
+			t.Error(err)
+		}
+	}))
+	v := &Versions{Packages: map[string]PkgConfig{
+		"node":     {Lines: []string{"22"}},
+		"postgres": {Lines: []string{"16"}, Postgres: []string{"16"}},
+	}}
+	builds, err := publishedBuilds(s, v, "o/r")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]bool{}
+	for _, b := range builds {
+		got[b.Package] = true
+	}
+	for _, pkg := range []string{"node", "php-exts", "postgres-pg16"} {
+		if !got[pkg] {
+			t.Errorf("falta %s en %+v", pkg, builds)
+		}
+	}
+	if got["laradumps"] {
+		t.Fatalf("laradumps no debería entrar en el manifiesto: %+v", builds)
+	}
+}
