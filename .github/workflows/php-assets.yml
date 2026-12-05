@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Herramientas de compilación
-        run: brew install bison re2c flex gperf autoconf automake autopoint libtool cmake
+        run: brew install bison re2c flex gperf autoconf automake libtool cmake
       - name: Compilar PHP arm64
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
