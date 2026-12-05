@@ -460,9 +460,27 @@ la lógica.
 Hasta corregirlo, ejecuta `devenv release check` manualmente y revisa `findings.json`.
 
 **Estado del proyecto:** el núcleo Go (planificación, canales, firma, verificación, decisiones y
-detección de versiones) está cubierto por tests. Los scripts individuales de `packages/` existen,
-pero **no hay todavía un workflow de GitHub Actions que construya, pruebe y suba los assets de las
-herramientas**; ese paso se hace de forma manual o con automatización externa.
+detección de versiones) está cubierto por tests. `.github/workflows/php-assets.yml` compila los
+assets de PHP en runners por plataforma (`workflow_dispatch`); los de Composer/Caddy/Node se
+publican desde binarios oficiales con los scripts `mirror.sh`/`build.sh`.
+
+### Manifiestos publicados
+
+Los manifiestos firmados se publican en dos URLs:
+
+- Por defecto, en el release `manifests-v*`:
+  `https://github.com/LC-jhony/devenv/releases/latest/download`
+- De forma estable, en la rama `manifests`:
+  `https://raw.githubusercontent.com/LC-jhony/devenv/manifests`
+
+Lair usa la primera por defecto. Para no depender de qué release sea el último, configura:
+
+```bash
+LAIR_MANIFEST_BASE=https://raw.githubusercontent.com/LC-jhony/devenv/manifests
+```
+
+Tras publicar nuevos assets hay que regenerar y volver a subir los siete archivos (`manifest*.json`,
+sus `.sig` y `manifest.pub`) con `devenv release manifest` y la misma semilla Ed25519.
 
 ---
 
