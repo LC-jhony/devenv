@@ -18,6 +18,6 @@ cd "$tmp"
 extensions="${STATIC_EXTENSIONS:-bcmath,ctype,curl,dom,fileinfo,gd,intl,mbstring,mysqli,openssl,pcntl,pdo_mysql,pdo_pgsql,pgsql,phar,readline,redis,zip}"
 minor="${version%.*}"   # static-php-cli espera may.min, no el patch
 "$spc" download --with-php="$minor" --for-extensions="$extensions" --no-interaction
-"$spc" build "$extensions" --enable-zts --build-cli --arch=aarch64 --no-interaction
+"$spc" build "$extensions" --enable-zts --build-cli --no-interaction
 cp output/php "$dest"
 echo "✓ php $version $platform -> $dest"

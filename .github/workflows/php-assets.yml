@@ -1,0 +1,64 @@
+name: php-assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas de compilación
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bison re2c flex gperf autoconf automake autopoint libtool cmake bzip2 g++
+      - name: Compilar PHP x64
+        run: |
+          mkdir -p /tmp/assets
+          for v in 8.3.37 8.4.28; do
+            bash packages/php/linux/build.sh "$v" linux-x64 "/tmp/assets/php-$v-build1-linux-x64"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: php-linux-x64
+          path: /tmp/assets/*
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas de compilación
+        run: brew install bison re2c flex gperf autoconf automake autopoint libtool cmake
+      - name: Compilar PHP arm64
+        run: |
+          mkdir -p /tmp/assets
+          for v in 8.3.37 8.4.28; do
+            bash packages/php/macos/build.sh "$v" macos-arm64 "/tmp/assets/php-$v-build1-macos-arm64"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: php-macos-arm64
+          path: /tmp/assets/*
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Espejo de los builds oficiales
+        shell: bash
+        run: |
+          mkdir -p /tmp/assets
+          curl -fsSL -o "/tmp/assets/php-8.3.37-build1-windows-x64.zip" \
+            "https://windows.php.net/downloads/releases/php-8.3.37-nts-Win32-vs16-x64.zip"
+          curl -fsSL -o "/tmp/assets/php-8.4.28-build1-windows-x64.zip" \
+            "https://windows.php.net/downloads/releases/php-8.4.28-nts-Win32-vs17-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: php-windows-x64
+          path: /tmp/assets/*
+          if-no-files-found: error
