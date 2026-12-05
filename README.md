@@ -473,7 +473,9 @@ Los manifiestos firmados se publican en dos URLs:
 - De forma estable, en la rama `manifests`:
   `https://raw.githubusercontent.com/LC-jhony/devenv/manifests`
 
-Lair usa la primera por defecto. Para no depender de qué release sea el último, configura:
+Lair usa la primera por defecto, pero `/releases/latest` cambia cada vez que se publican nuevos
+assets y puede dejar de apuntar a los manifiestos. La URL de la rama `manifests` es estable;
+configúrala así:
 
 ```bash
 LAIR_MANIFEST_BASE=https://raw.githubusercontent.com/LC-jhony/devenv/manifests
