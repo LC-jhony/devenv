@@ -7,7 +7,7 @@ set -euo pipefail
 version="$1"; platform="$2"; dest="$3"
 
 case "$platform" in
-  macos-arm64) os_arch="darwin_arm64"; ext="tar.gz" ;;
+  macos-arm64) os_arch="mac_arm64"; ext="tar.gz" ;;
   linux-x64)   os_arch="linux_amd64";  ext="tar.gz" ;;
   linux-arm64) os_arch="linux_arm64";  ext="tar.gz" ;;
   windows-x64) os_arch="windows_amd64"; ext="zip" ;;
