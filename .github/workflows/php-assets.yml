@@ -44,7 +44,7 @@ jobs:
 
   macos:
     if: inputs.job == 'all' || inputs.job == 'macos'
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Herramientas de compilación
