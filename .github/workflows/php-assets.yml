@@ -52,13 +52,13 @@ jobs:
       - name: Espejo de los builds oficiales
         shell: bash
         run: |
-          mkdir -p /tmp/assets
-          curl -fsSL -o "/tmp/assets/php-8.3.37-build1-windows-x64.zip" \
+          mkdir -p "$RUNNER_TEMP/assets"
+          curl -fsSL -o "$RUNNER_TEMP/assets/php-8.3.37-build1-windows-x64.zip" \
             "https://windows.php.net/downloads/releases/php-8.3.37-nts-Win32-vs16-x64.zip"
-          curl -fsSL -o "/tmp/assets/php-8.4.28-build1-windows-x64.zip" \
+          curl -fsSL -o "$RUNNER_TEMP/assets/php-8.4.28-build1-windows-x64.zip" \
             "https://windows.php.net/downloads/releases/php-8.4.28-nts-Win32-vs17-x64.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: php-windows-x64
-          path: /tmp/assets/*
+          path: ${{ runner.temp }}/assets/*
           if-no-files-found: error

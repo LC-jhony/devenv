@@ -19,5 +19,5 @@ extensions="${STATIC_EXTENSIONS:-bcmath,ctype,curl,dom,fileinfo,gd,intl,mbstring
 minor="${version%.*}"   # static-php-cli espera may.min, no el patch
 "$spc" download --with-php="$minor" --for-extensions="$extensions" --no-interaction
 "$spc" build "$extensions" --enable-zts --build-cli --no-interaction
-cp output/php "$dest"
+cp buildroot/bin/php "$dest"
 echo "✓ php $version $platform -> $dest"
