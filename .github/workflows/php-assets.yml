@@ -23,6 +23,10 @@ jobs:
           mkdir -p /tmp/assets
           for v in 8.3.37 8.4.28; do
             bash packages/php/linux/build.sh "$v" linux-x64 "/tmp/assets/php-$v-build1-linux-x64"
+            mkdir -p /tmp/pkg
+            cp "/tmp/assets/php-$v-build1-linux-x64" /tmp/pkg/php
+            tar -czf "/tmp/assets/php-$v-build1-linux-x64.tar.gz" -C /tmp/pkg php
+            rm -rf /tmp/pkg "/tmp/assets/php-$v-build1-linux-x64"
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -44,6 +48,10 @@ jobs:
           mkdir -p /tmp/assets
           for v in 8.3.37 8.4.28; do
             bash packages/php/macos/build.sh "$v" macos-arm64 "/tmp/assets/php-$v-build1-macos-arm64"
+            mkdir -p /tmp/pkg
+            cp "/tmp/assets/php-$v-build1-macos-arm64" /tmp/pkg/php
+            tar -czf "/tmp/assets/php-$v-build1-macos-arm64.tar.gz" -C /tmp/pkg php
+            rm -rf /tmp/pkg "/tmp/assets/php-$v-build1-macos-arm64"
           done
       - uses: actions/upload-artifact@v4
         with:
