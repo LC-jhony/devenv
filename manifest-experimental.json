@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "experimental",
-  "serial": 1796479038,
-  "generated": "2026-12-05T13:57:18Z",
-  "expires": "2027-01-04T13:57:18Z",
+  "serial": 1796481338,
+  "generated": "2026-12-05T14:35:38Z",
+  "expires": "2027-01-04T14:35:38Z",
   "packages": {
     "caddy": {
       "2.11.9": {
@@ -138,14 +138,21 @@
           "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.3.37/php-8.3.37-build1-linux-x64.tar.gz",
           "sha256": "018c5d000fe49f70c22068ffaecd1c9fdb9b4bac2fa1e287c77d1d8b6a16dec6",
           "size": 23432681,
-          "published": "2026-12-05T13:56:04Z"
+          "published": "2026-12-05T14:34:26Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.3.37/php-8.3.37-build1-macos-arm64.tar.gz",
+          "sha256": "b97502d1560b1a070c85f2d5b9262753fd769c55d27ffa0121f34d251e307452",
+          "size": 22448729,
+          "published": "2026-12-05T14:34:34Z"
         },
         "windows-x64": {
           "build": 1,
           "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.3.37/php-8.3.37-build1-windows-x64.zip",
           "sha256": "38808a798485e1c0938dfcce7e942131415fc6c7834f83a5a85a4c4edb5539d6",
           "size": 34185054,
-          "published": "2026-12-05T13:56:16Z"
+          "published": "2026-12-05T14:34:44Z"
         }
       },
       "8.4.28": {
@@ -154,14 +161,21 @@
           "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.4.28/php-8.4.28-build1-linux-x64.tar.gz",
           "sha256": "c1edfee85bfbcc103224236679d42bf81a379132b37f72ccc04b8ee18c77a464",
           "size": 24141058,
-          "published": "2026-12-05T13:56:28Z"
+          "published": "2026-12-05T14:34:57Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.4.28/php-8.4.28-build1-macos-arm64.tar.gz",
+          "sha256": "a0569d44e175812289099249a098420fc8579864a84186fb4090a5384230e7bc",
+          "size": 23149776,
+          "published": "2026-12-05T14:35:04Z"
         },
         "windows-x64": {
           "build": 1,
           "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.4.28/php-8.4.28-build1-windows-x64.zip",
           "sha256": "c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed",
           "size": 35384096,
-          "published": "2026-12-05T13:56:39Z"
+          "published": "2026-12-05T14:35:13Z"
         }
       }
     }
