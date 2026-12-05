@@ -2,12 +2,20 @@ name: php-assets
 
 on:
   workflow_dispatch:
+    inputs:
+      job:
+        description: Trabajo a ejecutar
+        required: false
+        default: all
+        type: choice
+        options: [all, linux, macos, windows]
 
 permissions:
   contents: read
 
 jobs:
   linux:
+    if: inputs.job == 'all' || inputs.job == 'linux'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +43,7 @@ jobs:
           if-no-files-found: error
 
   macos:
+    if: inputs.job == 'all' || inputs.job == 'macos'
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
@@ -60,6 +69,7 @@ jobs:
           if-no-files-found: error
 
   windows:
+    if: inputs.job == 'all' || inputs.job == 'windows'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
