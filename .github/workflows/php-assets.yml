@@ -16,6 +16,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq bison re2c flex gperf autoconf automake autopoint libtool cmake bzip2 g++
       - name: Compilar PHP x64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/assets
           for v in 8.3.37 8.4.28; do
@@ -34,6 +37,9 @@ jobs:
       - name: Herramientas de compilación
         run: brew install bison re2c flex gperf autoconf automake autopoint libtool cmake
       - name: Compilar PHP arm64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/assets
           for v in 8.3.37 8.4.28; do
