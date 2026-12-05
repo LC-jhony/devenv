@@ -1,1 +1,3 @@
 dist/
+.spc.cache.php
+log/

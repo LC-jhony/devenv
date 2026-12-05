@@ -3,7 +3,7 @@
     "macos": {
       "minors": ["8.3", "8.4"],
       "build": 1,
-      "spc": "2.1.2",
+      "spc": "3.0.0",
       "min_os": "13.0",
       "static_extensions": "bcmath,ctype,curl,dom,fileinfo,gd,intl,mbstring,mysqli,openssl,pcntl,pdo_mysql,pdo_pgsql,pgsql,phar,readline,redis,zip",
       "shared_extensions": "xdebug,opentelemetry"
@@ -11,7 +11,7 @@
     "linux": {
       "minors": ["8.3", "8.4"],
       "build": 1,
-      "spc": "2.1.2",
+      "spc": "3.0.0",
       "min_os": "20.04",
       "static_extensions": "bcmath,ctype,curl,dom,fileinfo,gd,intl,mbstring,mysqli,openssl,pcntl,pdo_mysql,pdo_pgsql,pgsql,phar,readline,redis,zip",
       "shared_extensions": "xdebug,opentelemetry"
