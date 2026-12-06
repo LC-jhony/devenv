@@ -69,8 +69,8 @@ procesan. Las demás están implementadas (código + script), pero hay que activ
 
 | Herramienta | Clave en `versions.json` | Líneas activas | Origen de la versión | Publicación | Script en `packages/` | `devenv setup` |
 |---|---|---|---|---|---|---|
-| PHP | `php` (sección propia) | `8.3`, `8.4` | php.net, windows.php.net, endoflife.date | build (macOS/Linux) + mirror (Windows) | `php/{macos,linux,windows}/build.sh` | — |
-| Node.js | `node` | `22`, `24` | `nodejs.org/dist/index.json` (+ EOL `nodejs`) | build | `node/build.sh` | — |
+| PHP | `php` (sección propia) | `7.4`–`8.6` | php.net, windows.php.net, endoflife.date | build (macOS/Linux) + mirror (Windows) | `php/{macos,linux,windows}/build.sh` | — |
+| Node.js | `node` | `18`–`26` | `nodejs.org/dist/index.json` (+ EOL `nodejs`) | mirror | `node/mirror.sh` | — |
 | Composer | `composer` | `2` | releases de `composer/composer` | mirror | `composer/mirror.sh` | — |
 | Caddy | `caddy` | `2` | releases de `caddyserver/caddy` | mirror | `caddy/mirror.sh` | — |
 | Laravel CLI | `laravelcli` (directorio `laravel-cli`) | — | releases de `laravel/cli-releases` | mirror | `laravel-cli/mirror.sh` | `composer-install.sh` |
@@ -450,14 +450,9 @@ la lógica.
   `-ldflags "-X main.version=${GITHUB_REF_NAME#v}"`, generan `dist/SHA256SUMS` y publican `dist/*`
   con `gh release create`.
 
-**Limitaciones conocidas de `ci.yml`:**
-
-1. `schedule:` está dentro del job `check-versions`, no bajo `on:`, así que **no hay disparo
-   programado cada 6 h** aunque el job se llame `check-versions`.
-2. El job `check-versions` tiene `steps:` duplicado; prevalece el segundo bloque (la
-   cross-compilación), por lo que `release check` **no se ejecuta** tal como está escrito.
-
-Hasta corregirlo, ejecuta `devenv release check` manualmente y revisa `findings.json`.
+`check-versions` corre cada 6 h (`schedule` bajo `on:`), ejecuta `release check`, avisa con
+`::warning::` cuando hay líneas nuevas o fin de vida y sube `findings.json` como artifact. Así se
+detectan versiones nuevas de PHP, Node y el resto del catálogo para decidir su incorporación.
 
 **Estado del proyecto:** el núcleo Go (planificación, canales, firma, verificación, decisiones y
 detección de versiones) está cubierto por tests. `.github/workflows/php-assets.yml` compila los
