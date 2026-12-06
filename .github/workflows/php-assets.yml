@@ -133,6 +133,7 @@ jobs:
             v="$(echo "$v" | xargs)"
             [ -z "$v" ] && continue
             case "$v" in
+              7.4.*) vc=vc15 ;;
               8.4.*|8.5.*|8.6.*) vc=vs17 ;;
               *) vc=vs16 ;;
             esac
