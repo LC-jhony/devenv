@@ -92,6 +92,10 @@ procesan. Las demás están implementadas (código + script), pero hay que activ
 
 Notas sobre el catálogo:
 
+- `static-php-cli` 3.0.0 no puede construir PHP `7.4`, `8.0`, `8.1` (falla `./configure`) ni
+  `8.6.0` (falla `make`). Esas líneas quedan declaradas en `versions.json`, pero solo aparecen en
+  los manifiestos cuando exista un asset publicado; hasta entonces el cliente no las ofrece.
+
 - **Plataformas**: `macos-arm64`, `linux-x64`, `linux-arm64`, `windows-x64` (`.tar.gz` salvo
   Windows, que usa `.zip`). PHP Windows y sus extensiones van por mirror.
 - **Extensiones de PostgreSQL**: `pgvector`, `postgis`, `pgrouting` y `timescaledb` se declaran con

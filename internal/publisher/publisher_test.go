@@ -324,3 +324,32 @@ func TestPublishedBuildsIgnoresUnknownPackages(t *testing.T) {
 		t.Fatalf("laradumps no debería entrar en el manifiesto: %+v", builds)
 	}
 }
+
+func TestCheckInformaLineaImparDeNode(t *testing.T) {
+	s, _ := testSource(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/php.json":
+			fmt.Fprint(w, `[]`)
+		case "/pre-release-builds.php":
+			fmt.Fprint(w, `{}`)
+		case "/repos/crazywhalecc/static-php-cli/releases", "/repos/crazywhalecc/static-php-cli/tags":
+			fmt.Fprint(w, `[]`)
+		case "/nodejs.json":
+			fmt.Fprint(w, `[{"cycle":"25","releaseDate":"2025-10-01","eol":"2027-04-01","lts":false}]`)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	v := &Versions{Packages: map[string]PkgConfig{"node": {Lines: []string{"22", "24"}}}}
+
+	findings, problems := Check(s, v, "", time.Now().UTC())
+	if len(problems) != 0 {
+		t.Fatalf("problems: %v", problems)
+	}
+	for _, f := range findings {
+		if f.Title == "Nueva línea: Node.js 25" {
+			return
+		}
+	}
+	t.Fatalf("no se informó la línea impar 25: %+v", findings)
+}

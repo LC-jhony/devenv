@@ -4,7 +4,7 @@ import "strings"
 
 func init() {
 	latestFuncs["node"] = latestNode
-	lineSources["node"] = lineSource{eol: "nodejs", evenMajors: true}
+	lineSources["node"] = lineSource{eol: "nodejs"}
 	displayNames["node"] = "Node.js"
 }
 

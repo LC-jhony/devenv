@@ -85,10 +85,9 @@ func (s *Source) githubVersions(repo, prefix string) ([]string, error) {
 // lineSource describe de dónde saca `check` las líneas de un paquete: endoflife.date
 // (eol) o releases de GitHub (github). Los campos se rellenan en cada tool.go.
 type lineSource struct {
-	eol        string
-	github     string
-	ltsOnly    bool
-	evenMajors bool
+	eol     string
+	github  string
+	ltsOnly bool
 }
 
 // lineSources y displayNames se rellenan en el init() de cada herramienta (php.go, node.go, ...).
@@ -123,7 +122,7 @@ type lineConfig struct {
 func Check(s *Source, v *Versions, phpBuildScript string, now time.Time) (findings []Finding, problems []string) {
 	today := now.Format(time.DateOnly)
 	lineFindings := func(name string, configs []lineConfig, cycles []eolCycle, upstream []string,
-		rcs map[string]string, ltsOnly, evenMajors bool) {
+		rcs map[string]string, ltsOnly bool) {
 		var all []string
 		for _, c := range configs {
 			all = append(all, c.lines...)
@@ -144,10 +143,6 @@ func Check(s *Source, v *Versions, phpBuildScript string, now time.Time) (findin
 		}
 		var newLines []string
 		for l := range candidates {
-			major := strings.Split(l, ".")[0]
-			if evenMajors && len(major) > 0 && (major[len(major)-1]-'0')%2 == 1 {
-				continue
-			}
 			newLines = append(newLines, l)
 		}
 		sort.Slice(newLines, func(i, j int) bool { return cmpVersion(newLines[i], newLines[j]) < 0 })
@@ -211,7 +206,7 @@ func Check(s *Source, v *Versions, phpBuildScript string, now time.Time) (findin
 		lineFindings("PHP", []lineConfig{
 			{"`php.macos.minors`", v.PHP.MacOS.Minors, ""},
 			{"`php.windows.minors`", v.PHP.Windows.Minors, " (comprueba las extensiones)"},
-		}, cycles, upstream, rcs, false, false)
+		}, cycles, upstream, rcs, false)
 	}
 	for _, pkg := range v.packageNames() {
 		src, ok := lineSources[pkg]
@@ -236,7 +231,7 @@ func Check(s *Source, v *Versions, phpBuildScript string, now time.Time) (findin
 			name = pkg
 		}
 		lineFindings(name, []lineConfig{{fmt.Sprintf("`packages.%s.lines`", pkg), v.Packages[pkg].Lines, ""}},
-			cycles, upstream, nil, src.ltsOnly, src.evenMajors)
+			cycles, upstream, nil, src.ltsOnly)
 	}
 
 	type pin struct{ name, current, repo, prefix, where, sameLine string }
