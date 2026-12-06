@@ -42,7 +42,7 @@ jobs:
             [ -z "$v" ] && continue
             exts="${STATIC_EXTENSIONS:-bcmath,ctype,curl,dom,fileinfo,gd,intl,mbstring,mysqli,openssl,pcntl,pdo_mysql,pdo_pgsql,pgsql,phar,readline,redis,zip}"
             case "$v" in
-              7.4.*|8.0.*|8.1.*) exts="$(echo "$exts" | sed 's/,redis//')" ;;
+              7.4.*|8.0.*|8.1.*) exts="$(echo "$exts" | sed -e 's/,redis//' -e 's/,zip//')" ;;
             esac
             STATIC_EXTENSIONS="$exts" bash packages/php/linux/build.sh "$v" linux-x64 "/tmp/assets/php-$v-build1-linux-x64"
             cp "/tmp/assets/php-$v-build1-linux-x64" /tmp/pkg/php
