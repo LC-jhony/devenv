@@ -1,7 +1,7 @@
 {
   "php": {
     "macos": {
-      "minors": ["8.3", "8.4"],
+      "minors": ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4", "8.5", "8.6"],
       "build": 1,
       "spc": "3.0.0",
       "min_os": "13.0",
@@ -9,7 +9,7 @@
       "shared_extensions": "xdebug,opentelemetry"
     },
     "linux": {
-      "minors": ["8.3", "8.4"],
+      "minors": ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4", "8.5", "8.6"],
       "build": 1,
       "spc": "3.0.0",
       "min_os": "20.04",
@@ -18,7 +18,7 @@
     },
     "windows": {
       "build": 1,
-      "minors": ["8.3", "8.4"],
+      "minors": ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4", "8.5", "8.6"],
       "extensions": {
         "build": 1,
         "from_source": {},
@@ -28,12 +28,12 @@
   },
   "packages": {
     "node": {
-      "lines": ["22", "24", "26"],
+      "lines": ["18", "19", "20", "21", "22", "23", "24", "25", "26"],
       "platforms": {
-        "macos-arm64": { "how": "build", "build": 1 },
-        "linux-x64": { "how": "build", "build": 1 },
-        "linux-arm64": { "how": "build", "build": 1 },
-        "windows-x64": { "how": "build", "build": 1 }
+        "macos-arm64": { "how": "mirror", "build": 1 },
+        "linux-x64": { "how": "mirror", "build": 1 },
+        "linux-arm64": { "how": "mirror", "build": 1 },
+        "windows-x64": { "how": "mirror", "build": 1 }
       }
     },
     "composer": {
