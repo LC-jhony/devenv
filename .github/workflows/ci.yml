@@ -2,6 +2,9 @@ name: ci
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "17 */6 * * *"
+
 jobs:
   test:
     strategy:
@@ -23,8 +26,6 @@ jobs:
 
   check-versions:
     runs-on: ubuntu-latest
-    schedule:
-      - cron: "17 */6 * * *"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -33,12 +34,29 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p packages
-          touch packages/php/macos/build.sh 2>/dev/null || true
-          go run ./cmd/devenv release check -versions versions.json -php-build packages/php/macos/build.sh -out findings.json
-          if [ -s findings.json ] && grep -q '"kind"' findings.json; then
-            echo "::warning::Hay versiones nuevas o fin de vida pendientes. Revisa findings.json."
-          fi
+          go run ./cmd/devenv release check \
+            -versions versions.json \
+            -php-build packages/php/macos/build.sh \
+            -out findings.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("findings.json"))
+          findings = d.get("findings", d) if isinstance(d, dict) else d
+          count = len(findings) if isinstance(findings, list) else 0
+          print(f"findings: {count}")
+          if count:
+              print("::warning::Hay versiones nuevas o fin de vida pendientes. Revisa findings.json.")
+              for item in findings[:20]:
+                  print(json.dumps(item, ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: findings
+          path: findings.json
+
+  build-cli:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
