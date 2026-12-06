@@ -6,35 +6,44 @@ on:
       job:
         description: Trabajo a ejecutar
         required: false
-        default: all
+        default: linux
         type: choice
-        options: [all, linux, macos, windows]
+        options: [linux, linux-arm64, macos, windows]
+      versions:
+        description: Versiones de PHP separadas por comas
+        required: false
+        default: "7.4.33,8.0.30,8.1.34,8.2.36,8.3.37,8.4.28,8.5.13,8.6.0"
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   linux:
-    if: inputs.job == 'all' || inputs.job == 'linux'
+    if: inputs.job == 'linux'
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - name: Herramientas de compilación
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq bison re2c flex gperf autoconf automake autopoint libtool cmake bzip2 g++
+          sudo apt-get install -y -qq bison re2c flex gperf autoconf automake autopoint libtool cmake bzip2 g++ make
       - name: Compilar PHP x64
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PHP_VERSIONS: ${{ inputs.versions }}
         run: |
-          mkdir -p /tmp/assets
-          for v in 8.3.37 8.4.28; do
+          mkdir -p /tmp/assets /tmp/pkg
+          IFS=',' read -ra versions <<< "$PHP_VERSIONS"
+          for v in "${versions[@]}"; do
+            v="$(echo "$v" | xargs)"
+            [ -z "$v" ] && continue
             bash packages/php/linux/build.sh "$v" linux-x64 "/tmp/assets/php-$v-build1-linux-x64"
-            mkdir -p /tmp/pkg
             cp "/tmp/assets/php-$v-build1-linux-x64" /tmp/pkg/php
             tar -czf "/tmp/assets/php-$v-build1-linux-x64.tar.gz" -C /tmp/pkg php
-            rm -rf /tmp/pkg "/tmp/assets/php-$v-build1-linux-x64"
+            rm -f /tmp/pkg/php "/tmp/assets/php-$v-build1-linux-x64"
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -42,9 +51,42 @@ jobs:
           path: /tmp/assets/*
           if-no-files-found: error
 
+  linux-arm64:
+    if: inputs.job == 'linux-arm64'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas de compilación
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bison re2c flex gperf autoconf automake autopoint libtool cmake bzip2 g++ make
+      - name: Compilar PHP arm64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PHP_VERSIONS: ${{ inputs.versions }}
+        run: |
+          mkdir -p /tmp/assets /tmp/pkg
+          IFS=',' read -ra versions <<< "$PHP_VERSIONS"
+          for v in "${versions[@]}"; do
+            v="$(echo "$v" | xargs)"
+            [ -z "$v" ] && continue
+            bash packages/php/linux/build.sh "$v" linux-arm64 "/tmp/assets/php-$v-build1-linux-arm64"
+            cp "/tmp/assets/php-$v-build1-linux-arm64" /tmp/pkg/php
+            tar -czf "/tmp/assets/php-$v-build1-linux-arm64.tar.gz" -C /tmp/pkg php
+            rm -f /tmp/pkg/php "/tmp/assets/php-$v-build1-linux-arm64"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: php-linux-arm64
+          path: /tmp/assets/*
+          if-no-files-found: error
+
   macos:
-    if: inputs.job == 'all' || inputs.job == 'macos'
+    if: inputs.job == 'macos'
     runs-on: macos-latest
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - name: Herramientas de compilación
@@ -53,14 +95,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PHP_VERSIONS: ${{ inputs.versions }}
         run: |
-          mkdir -p /tmp/assets
-          for v in 8.3.37 8.4.28; do
+          mkdir -p /tmp/assets /tmp/pkg
+          IFS=',' read -ra versions <<< "$PHP_VERSIONS"
+          for v in "${versions[@]}"; do
+            v="$(echo "$v" | xargs)"
+            [ -z "$v" ] && continue
             bash packages/php/macos/build.sh "$v" macos-arm64 "/tmp/assets/php-$v-build1-macos-arm64"
-            mkdir -p /tmp/pkg
             cp "/tmp/assets/php-$v-build1-macos-arm64" /tmp/pkg/php
             tar -czf "/tmp/assets/php-$v-build1-macos-arm64.tar.gz" -C /tmp/pkg php
-            rm -rf /tmp/pkg "/tmp/assets/php-$v-build1-macos-arm64"
+            rm -f /tmp/pkg/php "/tmp/assets/php-$v-build1-macos-arm64"
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -69,18 +114,27 @@ jobs:
           if-no-files-found: error
 
   windows:
-    if: inputs.job == 'all' || inputs.job == 'windows'
+    if: inputs.job == 'windows'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - name: Espejo de los builds oficiales
         shell: bash
+        env:
+          PHP_VERSIONS: ${{ inputs.versions }}
         run: |
           mkdir -p "$RUNNER_TEMP/assets"
-          curl -fsSL -o "$RUNNER_TEMP/assets/php-8.3.37-build1-windows-x64.zip" \
-            "https://windows.php.net/downloads/releases/php-8.3.37-nts-Win32-vs16-x64.zip"
-          curl -fsSL -o "$RUNNER_TEMP/assets/php-8.4.28-build1-windows-x64.zip" \
-            "https://windows.php.net/downloads/releases/php-8.4.28-nts-Win32-vs17-x64.zip"
+          IFS=',' read -ra versions <<< "$PHP_VERSIONS"
+          for v in "${versions[@]}"; do
+            v="$(echo "$v" | xargs)"
+            [ -z "$v" ] && continue
+            case "$v" in
+              8.4.*|8.5.*|8.6.*) vc=vs17 ;;
+              *) vc=vs16 ;;
+            esac
+            curl -fsSL -o "$RUNNER_TEMP/assets/php-$v-build1-windows-x64.zip" \
+              "https://windows.php.net/downloads/releases/php-$v-nts-Win32-$vc-x64.zip"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: php-windows-x64
