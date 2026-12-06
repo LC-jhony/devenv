@@ -8,7 +8,7 @@ case "$platform" in
   macos-arm64)  os=darwin; arch=arm64; ext=tar.xz ;;
   linux-x64)    os=linux;  arch=x64;   ext=tar.xz ;;
   linux-arm64)  os=linux;  arch=arm64; ext=tar.xz ;;
-  windows-x64)  os=win32;  arch=x64;   ext=zip     ;;
+  windows-x64)  os=win;    arch=x64;   ext=zip     ;;
   *) echo "error: plataforma no soportada: $platform" >&2; exit 1 ;;
 esac
 
