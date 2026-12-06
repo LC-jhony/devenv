@@ -50,6 +50,7 @@ jobs:
             rm -f /tmp/pkg/php "/tmp/assets/php-$v-build1-linux-x64"
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: php-linux-x64
           path: /tmp/assets/*
