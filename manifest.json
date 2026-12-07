@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "stable",
-  "serial": 1796481636,
-  "generated": "2026-12-05T14:40:36Z",
-  "expires": "2027-01-04T14:40:36Z",
+  "serial": 1796604729,
+  "generated": "2026-12-07T00:52:09Z",
+  "expires": "2027-01-06T00:52:09Z",
   "packages": {
     "caddy": {
       "2.11.9": {
@@ -70,6 +70,126 @@
       }
     },
     "node": {
+      "18.20.8": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-18.20.8/node-18.20.8-build1-linux-arm64.tar.gz",
+          "sha256": "f7a7e274969b71567633f87710789ff362d87906029d8a784a318dcdfdb4db5c",
+          "size": 32785012,
+          "published": "2026-12-06T12:42:27Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-18.20.8/node-18.20.8-build1-linux-x64.tar.gz",
+          "sha256": "57b3d1933728e440463e08ba5042ff0dfcabfbdbf23fe1a17b06a9550f448334",
+          "size": 32918020,
+          "published": "2026-12-06T12:42:46Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-18.20.8/node-18.20.8-build1-macos-arm64.tar.gz",
+          "sha256": "0f51e22a2a55e72a0e2b7c4b0aed5334e66d163517906a00ac1c608f7c0b6198",
+          "size": 28331984,
+          "published": "2026-12-06T12:43:05Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-18.20.8/node-18.20.8-build1-windows-x64.zip",
+          "sha256": "f56d6fa82f1bb29f74bce6156edfb5d14f4ef5650acbf66e52899f1083b0fb98",
+          "size": 26304364,
+          "published": "2026-12-06T12:42:19Z"
+        }
+      },
+      "19.9.0": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-19.9.0/node-19.9.0-build1-linux-arm64.tar.gz",
+          "sha256": "a3dff3ce9da2bcfabde4596eb69b51bd73dfaddd1ed4e1e8c5e64a69b34e80ab",
+          "size": 33073895,
+          "published": "2026-12-06T12:43:34Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-19.9.0/node-19.9.0-build1-linux-x64.tar.gz",
+          "sha256": "5132c19806eaadfc7604f14a87167c848ca109f6bb98982f3e82c830d34af9eb",
+          "size": 33184362,
+          "published": "2026-12-06T12:43:44Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-19.9.0/node-19.9.0-build1-macos-arm64.tar.gz",
+          "sha256": "f208e3709e327f93c99b1b027ab5c57700fda75b61706b10b43b3a3c17c8f876",
+          "size": 28832428,
+          "published": "2026-12-06T12:44:03Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-19.9.0/node-19.9.0-build1-windows-x64.zip",
+          "sha256": "d7e63058b1bd52e65551226d45be65cddcbfd32d10c25d3f6564bc0c7d3633a6",
+          "size": 26569818,
+          "published": "2026-12-06T12:43:18Z"
+        }
+      },
+      "20.20.2": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-20.20.2/node-20.20.2-build1-linux-arm64.tar.gz",
+          "sha256": "1640f4d6f1b0ecbdcbd32572bb75e45be28cba4d22241daaff638b1b2345218c",
+          "size": 35687817,
+          "published": "2026-12-06T12:44:36Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-20.20.2/node-20.20.2-build1-linux-x64.tar.gz",
+          "sha256": "2a66dcbb8f1a09d29f8c4e6b6aee5f7d310eb0d2865ba5db4bb480ad8c80a002",
+          "size": 35932001,
+          "published": "2026-12-06T12:44:56Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-20.20.2/node-20.20.2-build1-macos-arm64.tar.gz",
+          "sha256": "d17329fbad09e7cb59ec9ba2461fcbd5c677725548857a9a251853b9a856aa77",
+          "size": 30161669,
+          "published": "2026-12-06T12:45:16Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-20.20.2/node-20.20.2-build1-windows-x64.zip",
+          "sha256": "966a21a4426af64c3b1257ef540e0f70b671947b03bb1a54648ca8c538839596",
+          "size": 27867270,
+          "published": "2026-12-06T12:44:21Z"
+        }
+      },
+      "21.7.3": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-21.7.3/node-21.7.3-build1-linux-arm64.tar.gz",
+          "sha256": "81be724a34cf5dd297e934f4b9d910cfcafef845ee6523e275605684236caa82",
+          "size": 36497297,
+          "published": "2026-12-06T12:45:47Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-21.7.3/node-21.7.3-build1-linux-x64.tar.gz",
+          "sha256": "86d5a0b178ddca812465280f77047cbb47972418373910a6fa46db1ee26a3a0e",
+          "size": 36861683,
+          "published": "2026-12-06T12:46:07Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-21.7.3/node-21.7.3-build1-macos-arm64.tar.gz",
+          "sha256": "3dacadf6d7f077d1013df398a0c5b79936b60d5466c86510ee21c23f497fd416",
+          "size": 31540600,
+          "published": "2026-12-06T12:46:20Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-21.7.3/node-21.7.3-build1-windows-x64.zip",
+          "sha256": "e4ec426f9ddb5d919d1db6cf8971581b321e3371b509b57d95e999a796900a94",
+          "size": 28147012,
+          "published": "2026-12-06T12:45:36Z"
+        }
+      },
       "22.23.5": {
         "linux-arm64": {
           "build": 1,
@@ -100,6 +220,36 @@
           "published": "2026-12-05T02:00:30Z"
         }
       },
+      "23.11.1": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-23.11.1/node-23.11.1-build1-linux-arm64.tar.gz",
+          "sha256": "b7a44b16358e6460b557f49e560c2874e145766547bf490c08b66145f918609b",
+          "size": 43305164,
+          "published": "2026-12-06T12:49:24Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-23.11.1/node-23.11.1-build1-linux-x64.tar.gz",
+          "sha256": "41d30a8a97d3ee030f95649b6c3c772b74c6e16af5f44bf02a7cc928a069ce42",
+          "size": 44092930,
+          "published": "2026-12-06T12:46:33Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-23.11.1/node-23.11.1-build1-macos-arm64.tar.gz",
+          "sha256": "5cf562989226588926904bef89a5fc0757cbfd893a335ee23fdabbf359525f3f",
+          "size": 36253875,
+          "published": "2026-12-06T12:46:53Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-23.11.1/node-23.11.1-build1-windows-x64.zip",
+          "sha256": "c9eeec68083106579b8166ae6b4c0d2f58769fe5848af42f65a74adbbd2aa8a3",
+          "size": 32896344,
+          "published": "2026-12-06T12:49:09Z"
+        }
+      },
       "24.23.0": {
         "linux-arm64": {
           "build": 1,
@@ -128,6 +278,36 @@
           "sha256": "848687960f648932d2734363a75b3ab20620e64f56a0b6931827518159a462d0",
           "size": 35143931,
           "published": "2026-12-05T02:02:34Z"
+        }
+      },
+      "25.9.0": {
+        "linux-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-25.9.0/node-25.9.0-build1-linux-arm64.tar.gz",
+          "sha256": "5110bd3db8a0ba5f9b57edd45cf53588e9af0e1e1da277b006818f61441d0b92",
+          "size": 43541980,
+          "published": "2026-12-06T12:49:58Z"
+        },
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-25.9.0/node-25.9.0-build1-linux-x64.tar.gz",
+          "sha256": "a85019e4b89682a2775e9db4c3d0fe11815faa0c837fae3a79125b8f73df52b3",
+          "size": 43596902,
+          "published": "2026-12-06T12:50:13Z"
+        },
+        "macos-arm64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-25.9.0/node-25.9.0-build1-macos-arm64.tar.gz",
+          "sha256": "8943044121bc49bbe140c0d983c65d74f20562c36e372f7904da11440fc84823",
+          "size": 41398279,
+          "published": "2026-12-06T12:50:32Z"
+        },
+        "windows-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/node-25.9.0/node-25.9.0-build1-windows-x64.zip",
+          "sha256": "bc64855bb0c3c6ed948a490eadbc8b79200d7ade7d054197d70377bda3a898b1",
+          "size": 35660885,
+          "published": "2026-12-06T12:49:41Z"
         }
       },
       "26.14.0": {
@@ -162,6 +342,15 @@
       }
     },
     "php": {
+      "8.2.36": {
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.2.36/php-8.2.36-build1-linux-x64.tar.gz",
+          "sha256": "b1c129a9405fba67a8efad607795f5b08506fc3169f551ad00143f0d427f5aa4",
+          "size": 23525868,
+          "published": "2026-12-07T00:50:50Z"
+        }
+      },
       "8.3.37": {
         "linux-x64": {
           "build": 1,
@@ -206,6 +395,15 @@
           "sha256": "c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed",
           "size": 35384096,
           "published": "2026-12-05T14:35:13Z"
+        }
+      },
+      "8.5.13": {
+        "linux-x64": {
+          "build": 1,
+          "url": "https://github.com/LC-jhony/devenv/releases/download/php-8.5.13/php-8.5.13-build1-linux-x64.tar.gz",
+          "sha256": "e8250399bebde4e2472398d503a7dfd337e5213ab707a069ba5ca388b81b4e56",
+          "size": 25549695,
+          "published": "2026-12-07T00:51:22Z"
         }
       }
     }
